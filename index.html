@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เกมปริศนาจำได้</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 เกมปริศนาจำได้</h1>
+            <p class="subtitle">ตรวจสอบความจำและทำเวลาให้ดีที่สุด</p>
+        </header>
+
+        <div class="stats-panel">
+            <div class="stat-item">
+                <label>⏱️ เวลา:</label>
+                <span id="timer">0</span>s
+            </div>
+            <div class="stat-item">
+                <label>🔢 จำนวนครั้ง:</label>
+                <span id="moves">0</span>
+            </div>
+            <div class="stat-item">
+                <label>⚡ ระดับความยาก:</label>
+                <select id="difficulty" onchange="changeDifficulty()">
+                    <option value="easy">ง่าย (4x4)</option>
+                    <option value="medium" selected>ปานกลาง (6x4)</option>
+                    <option value="hard">ยาก (6x6)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-start" onclick="startGame()">🎮 เริ่มเกม</button>
+            <button class="btn btn-restart" onclick="resetGame()">🔄 รีเซ็ต</button>
+            <button class="btn btn-stats" onclick="showStats()">📊 สถิติ</button>
+        </div>
+
+        <div id="gameBoard" class="game-board"></div>
+
+        <!-- Modal สำหรับแสดงสถิติ -->
+        <div id="statsModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close" onclick="closeStats()">&times;</span>
+                <h2>📊 สถิติการเล่น</h2>
+                <div id="statsContent" class="stats-content"></div>
+                <button class="btn" onclick="closeStats()">ปิด</button>
+            </div>
+        </div>
+
+        <!-- Modal สำหรับแสดงชัยชนะ -->
+        <div id="winModal" class="modal" style="display: none;">
+            <div class="modal-content modal-win">
+                <h2>🎉 ยินดีด้วย!</h2>
+                <div id="winStats"></div>
+                <button class="btn" onclick="startGame()">เล่นอีกครั้ง</button>
+                <button class="btn" onclick="closeWin()">ปิด</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
